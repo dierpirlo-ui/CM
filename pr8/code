@@ -1,0 +1,30 @@
+import math
+
+def f(x):
+    return 3 * x * math.exp(math.cos(x))
+
+a, b, n = 0.2, 1.2, 10
+h = (b - a) / n
+
+s = 0.0
+for i in range(n):
+    xi = a + i * h
+    s += f(xi + h / 2 - h / (2 * math.sqrt(3))) + f(xi + h / 2 + h / (2 * math.sqrt(3)))
+I_G = h / 2 * s
+
+  
+N = 2000
+hs = (b - a) / N
+t = f(a) + f(b)
+for i in range(1, N):
+    t += (4 if i % 2 else 2) * f(a + i * hs)
+I_exact = hs / 3 * t
+
+delta = abs(I_G - I_exact)
+rel = delta / abs(I_exact)  
+
+print(f"Интеграл по формуле Гаусса (n={n}): {I_G:.10f}")
+print(f"Точное значение:                  {I_exact:.10f}")
+print(f"Абсолютная погрешность:           {delta:.10f}")
+print(f"Относительная погрешность:        {rel:.10f}")
+print(f"Относительная погрешность, %:     {rel * 100:.10f} %")
