@@ -1,0 +1,30 @@
+import math
+
+def f(x, y):
+    # Вариант 10: y' = x^2 - y
+    return x**2 - y
+
+def euler_method(x0, y0, x_end, h):
+    n = int(round((x_end - x0) / h))
+    x = x0
+    y = y0
+    results = [(x, y)]
+    for i in range(n):
+        y = y + h * f(x, y)
+        x = round(x + h, 10)
+        results.append((x, y))
+    return results
+
+# Данные варианта 10
+x0 = 0.0
+y0 = 1.1
+x_end = 1.0
+h = 0.1
+
+results = euler_method(x0, y0, x_end, h)
+
+# Вывод таблицы
+print(f"{'i':>2} | {'x_i':>6} | {'y_i':>12}")
+print("-" * 26)
+for i, (x, y) in enumerate(results):
+    print(f"{i:2d} | {x:6.2f} | {y:12.6f}")
