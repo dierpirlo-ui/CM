@@ -1,0 +1,21 @@
+def f(x, y):
+    return x ** 2 - y
+
+x0, y0 = 0.0, 1.1
+a, b = 0.0, 1.0
+h = 0.1
+n = round((b - a) / h)
+
+xs = [x0]
+ys = [y0]
+for i in range(n):
+    ys.append(ys[i] + h * f(xs[i], ys[i]))
+    xs.append(x0 + (i + 1) * h)
+
+line = "+" + "-" * 4 + "+" + "-" * 7 + "+" + "-" * 9 + "+"
+print(line)
+print(f"| {'i':>2} | {'xi':>5} | {'yi':>7} |")
+print(line)
+for i in range(n + 1):
+    print(f"| {i:>2} | {xs[i]:>5.1f} | {ys[i]:>7.3f} |")
+    print(line)
