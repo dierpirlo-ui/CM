@@ -17,5 +17,5 @@ print(line)
 print(f"| {'i':>2} | {'xi':>5} | {'yi':>7} |")
 print(line)
 for i in range(n + 1):
-    print(f"| {i:>2} | {xs[i]:>5.1f} | {ys[i]:>7.3f} |")
+    print(f"| {i:>2} | {xs[i]:>5.1f} | {ys[i]:>7.4f} |")
     print(line)
